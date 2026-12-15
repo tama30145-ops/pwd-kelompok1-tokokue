@@ -6,6 +6,7 @@
     <title>Login</title>
 </head>
 <body>
+    <h2>Login Toko Kue</h2>
     <form action="proses_login.php" method="POST">
         <label>Username</label><br>
         <input type="text" name="username" maxlength="50" required autofocus>
