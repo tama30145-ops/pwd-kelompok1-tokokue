@@ -17,17 +17,19 @@ $result = mysqli_query($koneksi, $query);
 <head>
     <meta charset="UTF-8">
     <title>Data Transaksi</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+
+<body class="transaksi-page">
 
 <h2>Data Transaksi Penjualan</h2>
 
-<a href="tambah.php">+ Tambah Transaksi</a>
-<a href="../dashboard.php">Kembali ke Dashboard</a>
+<a href="tambah.php" class="btn">+ Tambah Transaksi</a>
+<a href="../dashboard.php" class="btn">Kembali ke Dashboard</a>
 
 <br><br>
 
-<table border="1" cellpadding="10" cellspacing="0">
+<table>
     <tr>
         <th>No</th>
         <th>ID Transaksi</th>
@@ -52,14 +54,15 @@ $result = mysqli_query($koneksi, $query);
         <td><?= htmlspecialchars($data['nama_lengkap']); ?></td>
         <td>Rp <?= number_format($data['total'], 0, ',', '.'); ?></td>
         <td>
-            <a href="detail.php?id=<?= $data['id_transaksi']; ?>">
-                Detail
-            </a>
+            <a href="detail.php?id=<?= $data['id_transaksi']; ?>">Detail</a>
         </td>
     </tr>
 
     <?php } ?>
 
 </table>
+
+<script src="../assets/script.js"></script>
+
 </body>
 </html>
