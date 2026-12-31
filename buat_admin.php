@@ -4,12 +4,13 @@ require_once "koneksi.php";
 $username       ="admin";
 $password       ="admin123";
 $nama_lengkap   ="Administrator";
+$role           ="admin";
 
 $hash = password_hash($password, PASSWORD_DEFAULT);
 
-$query = "INSERT INTO user (username, password, nama_Lengkap) Values (?, ?, ?)";
+$query = "INSERT INTO user (username, password, nama_Lengkap, role) Values (?, ?, ?, ?)";
 $stmt = mysqli_prepare($koneksi, $query);
-mysqli_stmt_bind_param($stmt, "sss", $username, $hash, $nama_lengkap);
+mysqli_stmt_bind_param($stmt, "ssss", $username, $hash, $nama_lengkap, $role);
 
 if (mysqli_stmt_execute($stmt)){
     echo "User '" . htmlspecialchars($username) . "' berhasil dibuat.";
