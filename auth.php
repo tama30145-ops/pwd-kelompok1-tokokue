@@ -15,4 +15,5 @@ function cek_role(array $roles) {
         exit;
     }
 }
+
 ?>

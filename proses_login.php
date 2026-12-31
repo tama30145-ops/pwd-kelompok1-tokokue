@@ -24,7 +24,7 @@ mysqli_stmt_bind_param($stmt, "s", $username);
 mysqli_stmt_execute($stmt);
 
 $result = mysqli_stmt_get_result($stmt);
-$user   = mysqli_fetch_assoc($result);
+$user = mysqli_fetch_assoc($result);
 mysqli_stmt_close($stmt);
 
 if ($user && password_verify($password, $user['password'])) {
@@ -35,12 +35,12 @@ if ($user && password_verify($password, $user['password'])) {
     $_SESSION['username'] = $user['username'];
     $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
     $_SESSION['role'] = $user['role'];
-    
+
     header("Location: dashboard.php");
     exit;
 }
 
-$_SESSION['login_error']    ="Username atau password salah.";
+$_SESSION['login_error'] = "Username atau password salah.";
 header("Location: login.php");
 exit;
 ?>
