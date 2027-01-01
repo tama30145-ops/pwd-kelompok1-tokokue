@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 15, 2026 at 02:06 AM
+-- Generation Time: Jan 01, 2027 at 03:53 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.16
 
@@ -32,7 +32,10 @@ CREATE TABLE `detail_transaksi` (
   `id_transaksi` int DEFAULT NULL,
   `id_produk` int DEFAULT NULL,
   `jumlah` int NOT NULL,
-  `subtotal` int NOT NULL
+  `subtotal` int NOT NULL,
+  `tanggal_pembayaran` datetime DEFAULT NULL,
+  `metode_pembayaran` varchar(50) DEFAULT NULL,
+  `jumlah_bayar` int NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
@@ -46,20 +49,6 @@ CREATE TABLE `pelanggan` (
   `nama_pelanggan` varchar(100) NOT NULL,
   `no_telepon` varchar(15) DEFAULT NULL,
   `alamat` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `pembayaran`
---
-
-CREATE TABLE `pembayaran` (
-  `id_pembayaran` int NOT NULL,
-  `id_transaksi` int DEFAULT NULL,
-  `tanggal_pembayaran` datetime NOT NULL,
-  `metode_pembayaran` varchar(30) DEFAULT NULL,
-  `jumlah_bayar` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
@@ -100,8 +89,17 @@ CREATE TABLE `user` (
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
   `nama_lengkap` varchar(100) NOT NULL,
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `role` varchar(10) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `user`
+--
+
+INSERT INTO `user` (`id_user`, `username`, `password`, `nama_lengkap`, `created_at`, `role`) VALUES
+(6, 'admin', '$2y$10$vZ0tYJ8JBPuHapAAHwVD6u7ip3XVmnrBfjVKBPc4NU/FN6xNbKB4W', 'Administrator', '2026-12-31 02:46:03', 'admin'),
+(7, 'owner', '$2y$10$EK1H.W/rsx6cmdGU6VpMROF9aJIc0.rX3LMizlkkFWSifue6ywwDu', 'Pemilik Toko', '2026-12-31 02:47:01', 'owner');
 
 --
 -- Indexes for dumped tables
@@ -120,13 +118,6 @@ ALTER TABLE `detail_transaksi`
 --
 ALTER TABLE `pelanggan`
   ADD PRIMARY KEY (`id_pelanggan`);
-
---
--- Indexes for table `pembayaran`
---
-ALTER TABLE `pembayaran`
-  ADD PRIMARY KEY (`id_pembayaran`),
-  ADD KEY `id_transaksi` (`id_transaksi`);
 
 --
 -- Indexes for table `produk`
@@ -166,12 +157,6 @@ ALTER TABLE `pelanggan`
   MODIFY `id_pelanggan` int NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `pembayaran`
---
-ALTER TABLE `pembayaran`
-  MODIFY `id_pembayaran` int NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT for table `produk`
 --
 ALTER TABLE `produk`
@@ -187,7 +172,7 @@ ALTER TABLE `transaksi`
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- Constraints for dumped tables
@@ -199,12 +184,6 @@ ALTER TABLE `user`
 ALTER TABLE `detail_transaksi`
   ADD CONSTRAINT `detail_transaksi_ibfk_1` FOREIGN KEY (`id_transaksi`) REFERENCES `transaksi` (`id_transaksi`),
   ADD CONSTRAINT `detail_transaksi_ibfk_2` FOREIGN KEY (`id_produk`) REFERENCES `produk` (`id_produk`);
-
---
--- Constraints for table `pembayaran`
---
-ALTER TABLE `pembayaran`
-  ADD CONSTRAINT `pembayaran_ibfk_1` FOREIGN KEY (`id_transaksi`) REFERENCES `transaksi` (`id_transaksi`);
 
 --
 -- Constraints for table `transaksi`
