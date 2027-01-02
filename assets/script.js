@@ -32,3 +32,36 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const hapusPelanggan = document.querySelectorAll(".btn-hapus-pelanggan");
+
+    hapusPelanggan.forEach(function (tombol) {
+        tombol.addEventListener("click", function (event) {
+
+            const yakin = confirm("Yakin ingin menghapus pelanggan ini?");
+
+            if (!yakin) {
+                event.preventDefault();
+            }
+
+        });
+    });
+
+    const editPelanggan = document.querySelector(".form-pelanggan-page.edit form");
+
+    if (editPelanggan) {
+        editPelanggan.addEventListener("submit", function (event) {
+
+            const yakin = confirm("Yakin ingin mengubah data pelanggan?");
+
+            if (!yakin) {
+                event.preventDefault();
+            }
+
+        });
+    }
+
+});
