@@ -41,12 +41,14 @@ if (isset($_POST['update'])) {
 <head>
     <meta charset="UTF-8">
     <title>Edit Produk</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<div class="edit-produk-page">
 
-<h2>Edit Produk Kue</h2>
+    <h2>Edit Produk Kue</h2>
 
-<?php if (isset($error)) echo "<p>$error</p>"; ?>
+    <?php if (isset($error)) echo "<p>$error</p>"; ?>
 
 <form method="POST">
     <label>Nama Produk</label><br>
