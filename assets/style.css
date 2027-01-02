@@ -238,3 +238,40 @@ form {
         margin: 15px;
     }
 }
+
+.edit-produk-page {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #eadbd0;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(73, 53, 43, 0.08);
+}
+
+.edit-produk-page h2 {
+    margin-top: 0;
+}
+
+.edit-produk-page label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.edit-produk-page input {
+    max-width: 100%;
+    width: 100%;
+}
+
+.edit-produk-page img {
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+
+.edit-produk-page .btn-kembali {
+    margin-left: 5px;
+}
