@@ -275,3 +275,77 @@ form {
 .edit-produk-page .btn-kembali {
     margin-left: 5px;
 }
+
+
+.pelanggan-page {
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+.pelanggan-page table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+}
+
+.pelanggan-page th,
+.pelanggan-page td {
+    border: 1px solid #eadbd0;
+    padding: 12px;
+    text-align: left;
+}
+
+.pelanggan-page th {
+    background-color: #ead2bd;
+    color: #49352b;
+}
+
+.pelanggan-page tr:nth-child(even) {
+    background-color: #fff6ee;
+}
+
+.pelanggan-page form {
+    display: inline;
+}
+
+.form-pelanggan-page {
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #eadbd0;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(73, 53, 43, 0.08);
+}
+
+.form-pelanggan-page h2 {
+    margin-top: 0;
+}
+
+.form-pelanggan-page label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-pelanggan-page input,
+.form-pelanggan-page textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+.form-pelanggan-page textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-pelanggan-page .btn-kembali {
+    margin-left: 5px;
+}
+
+@media (max-width: 700px) {
+    .pelanggan-page {
+        overflow-x: auto;
+    }
+}
